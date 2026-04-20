@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do App</title>
+    <style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.left-pane {
+    width: 50%;
+    background: white;
+    padding: 20px;
+    border-right: 1px solid #ccc;
+}
+
+.right-pane {
+    width: 50%;
+    padding: 40px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.delete-btn {
+    color: black;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.delete-btn:hover {
+    color: red;
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="left-pane">
+        <h2>TASK LIST</h2>
+        <p>Add tasks to your list by typing to the right and pressing enter.</p>
+        <ul id="taskList"></ul>
+    </div>
+
+    <div class="right-pane">
+        <h1>I need to...</h1>
+        <form id="taskForm">
+            <input type="text" id="taskInput" placeholder="Enter a task..." required>
+            <button type="submit">Add</button>
+        </form>
+    </div>
+</div>
+
+<script>
+const form = document.getElementById("taskForm");
+const input = document.getElementById("taskInput");
+const taskList = document.getElementById("taskList");
+
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const text = input.value.trim();
+    if (text === "") return;
+
+    addTask(text);
+    input.value = "";
+});
+
+function addTask(text) {
+    const li = document.createElement("li");
+    li.className = "task";
+
+    // LEFT PART (checkbox + text)
+    const leftDiv = document.createElement("div");
+    leftDiv.className = "task-left";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+
+    const span = document.createElement("span");
+    span.textContent = text;
+
+    checkbox.addEventListener("change", () => {
+        span.classList.toggle("completed");
+    });
+
+    leftDiv.appendChild(checkbox);
+    leftDiv.appendChild(span);
+
+    // DELETE BUTTON (cross icon)
+    const deleteBtn = document.createElement("span");
+    deleteBtn.innerHTML = "&times;";
+    deleteBtn.className = "delete-btn";
+
+    deleteBtn.addEventListener("click", () => {
+        li.remove();
+    });
+
+    li.appendChild(leftDiv);
+    li.appendChild(deleteBtn);
+
+    taskList.appendChild(li);
+}
+</script>
+</body>
+</html>
